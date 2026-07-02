@@ -1,0 +1,15 @@
+# Secrets — never commit these
+.env
+service_account.json
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,36 @@
+# CrewBoss client configuration — P&L Mechanical (HVAC)
+# NOTE: this file was scaffolded with sensible defaults. Review every value
+# and replace anything marked TODO before going live.
+
+business:
+  name: "P&L Mechanical"
+  trade: "HVAC"
+  phone: "TODO-office-callback-number"
+  service_area: "TODO-e.g. Greater Springfield and surrounding counties"
+  timezone: "America/New_York"   # TODO: confirm
+
+# Hours the agent is allowed to offer appointments in (24h HH:MM local time).
+# Use null for closed days.
+business_hours:
+  monday:    ["08:00", "17:00"]
+  tuesday:   ["08:00", "17:00"]
+  wednesday: ["08:00", "17:00"]
+  thursday:  ["08:00", "17:00"]
+  friday:    ["08:00", "17:00"]
+  saturday:  null
+  sunday:    null
+
+scheduling:
+  slot_minutes: 120        # default job window length offered to callers
+  days_ahead: 7            # how far out to look for open slots
+  max_slots_offered: 6     # cap on slots returned to the agent per lookup
+
+# Column order used when appending rows to the Google Sheet call log.
+call_log_columns:
+  - timestamp
+  - caller_number
+  - caller_name
+  - reason
+  - urgency
+  - outcome
+  - summary
