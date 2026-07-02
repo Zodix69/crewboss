@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CrewBoss — The AI Chief of Staff Built for the Trades</title>
+<meta name="description" content="CrewBoss answers your calls, sorts your emails, and schedules quotes while you're on the job—so you never miss a lead or waste a night on admin work.">
+<link rel="canonical" href="https://getcrewboss.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://getcrewboss.com/">
+<meta property="og:site_name" content="CrewBoss">
+<meta property="og:title" content="CrewBoss — Stop Wrestling with Paperwork. Get Back in the Field.">
+<meta property="og:description" content="The AI Chief of Staff built for the trades. It answers your calls, sorts your emails, and schedules quotes while you're on the job.">
+<meta property="og:image" content="https://getcrewboss.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://getcrewboss.com/og-image.png">
+<meta name="twitter:title" content="CrewBoss — Stop Wrestling with Paperwork. Get Back in the Field.">
+<meta name="twitter:description" content="The AI Chief of Staff built for the trades. Never miss a lead or waste a night on admin work.">
+<meta name="robots" content="index, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --charcoal:#1c1b19;
+    --concrete:#302d29;
+    --concrete-light:#433f39;
+    --paper:#ede8dd;
+    --paper-dim:#c7c1b3;
+    --orange:#e8590c;
+    --orange-dim:#b8460a;
+    --brass:#b8722c;
+    --border:#4a453e;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--charcoal);
+    color:var(--paper);
+    font-family:'Inter',sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Oswald',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.02em;
+    font-weight:600;
+  }
+  .mono{
+    font-family:'JetBrains Mono',monospace;
+  }
+  a{color:inherit;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px;}
+
+  /* focus visibility */
+  a:focus-visible,button:focus-visible,input:focus-visible{
+    outline:2px solid var(--orange);
+    outline-offset:3px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;}
+  }
+
+  /* ===== HEADER ===== */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(28,27,25,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--border);
+  }
+  .header-inner{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 24px;
+  }
+  .logo{
+    font-family:'Oswald',sans-serif;
+    font-size:22px;
+    font-weight:700;
+    letter-spacing:0.03em;
+    text-transform:uppercase;
+    display:flex;align-items:center;gap:8px;
+  }
+  .logo-mark{
+    width:10px;height:10px;background:var(--orange);
+    transform:rotate(45deg);
+    display:inline-block;
+  }
+  .header-tag{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    color:var(--paper-dim);
+    letter-spacing:0.05em;
+    display:none;
+  }
+  @media(min-width:640px){.header-tag{display:block;}}
+
+  /* ===== HERO ===== */
+  .hero{
+    padding:100px 0 80px;
+    position:relative;
+    overflow:hidden;
+    border-bottom:1px solid var(--border);
+  }
+  .hero::before{
+    content:"";
+    position:absolute;inset:0;
+    background-image:
+      repeating-linear-gradient(135deg, rgba(232,89,12,0.035) 0px, rgba(232,89,12,0.035) 1px, transparent 1px, transparent 14px);
+    pointer-events:none;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    color:var(--orange);
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    display:inline-flex;align-items:center;gap:10px;
+    margin-bottom:24px;
+    border:1px solid var(--orange-dim);
+    padding:6px 12px;
+    background:rgba(232,89,12,0.08);
+  }
+  .eyebrow::before{content:"●";font-size:8px;color:var(--orange);}
+  .hero h1{
+    font-size:clamp(40px,6.5vw,76px);
+    line-height:0.98;
+    max-width:900px;
+    margin-bottom:24px;
+  }
+  .hero h1 .line2{color:var(--orange);}
+  .hero-sub{
+    font-size:19px;
+    color:var(--paper-dim);
+    max-width:560px;
+    margin-bottom:44px;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:56px;
+    align-items:start;
+  }
+  @media(min-width:960px){
+    .hero-grid{grid-template-columns:1.1fr 0.9fr;}
+  }
+
+  /* signup form */
+  .signup{
+    display:flex;flex-direction:column;gap:12px;
+    max-width:460px;
+  }
+  .signup-row{
+    display:flex;gap:10px;flex-wrap:wrap;
+  }
+  .signup input[type=email]{
+    flex:1;min-width:220px;
+    background:var(--concrete);
+    border:1px solid var(--border);
+    color:var(--paper);
+    padding:15px 16px;
+    font-family:'Inter',sans-serif;
+    font-size:15px;
+  }
+  .signup input[type=email]::placeholder{color:var(--paper-dim);}
+  .signup input[type=email]:focus{outline:2px solid var(--orange);outline-offset:0;border-color:var(--orange);}
+  .btn{
+    background:var(--orange);
+    color:var(--charcoal);
+    border:none;
+    padding:15px 26px;
+    font-family:'Oswald',sans-serif;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+    font-size:14px;
+    cursor:pointer;
+    transition:background 0.15s ease, transform 0.1s ease;
+    white-space:nowrap;
+  }
+  .btn:hover{background:#ff6a1a;}
+  .btn:active{transform:translateY(1px);}
+  .signup-note{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    color:var(--paper-dim);
+  }
+  .signup-success{
+    display:none;
+    border:1px solid var(--orange-dim);
+    background:rgba(232,89,12,0.1);
+    padding:16px 18px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    color:var(--paper);
+  }
+  .signup-success.show{display:block;}
+  .signup.hide-form{display:none;}
+
+  /* ===== TICKET (signature element) ===== */
+  .ticket{
+    background:var(--concrete);
+    border:1px solid var(--border);
+    position:relative;
+    font-family:'JetBrains Mono',monospace;
+  }
+  .ticket-head{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:14px 18px;
+    border-bottom:1px dashed var(--border);
+    font-size:11px;
+    letter-spacing:0.06em;
+    color:var(--paper-dim);
+    text-transform:uppercase;
+  }
+  .ticket-dot{width:7px;height:7px;border-radius:50%;background:var(--orange);animation:pulse 1.6s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.35;}}
+  .ticket-body{padding:22px 18px;min-height:230px;position:relative;}
+  .ticket-entry{
+    position:absolute;inset:22px 18px;
+    opacity:0;
+    transform:translateY(8px);
+    transition:opacity 0.5s ease, transform 0.5s ease;
+  }
+  .ticket-entry.active{opacity:1;transform:translateY(0);}
+  .ticket-num{color:var(--orange);font-size:12px;margin-bottom:10px;display:block;}
+  .ticket-title{
+    font-family:'Oswald',sans-serif;
+    text-transform:uppercase;
+    font-size:20px;
+    color:var(--paper);
+    margin-bottom:10px;
+    letter-spacing:0.01em;
+  }
+  .ticket-desc{font-size:13px;color:var(--paper-dim);line-height:1.6;}
+  .ticket-status{
+    display:inline-block;margin-top:14px;
+    font-size:11px;padding:4px 10px;
+    background:rgba(232,89,12,0.15);
+    border:1px solid var(--orange-dim);
+    color:var(--orange);
+    letter-spacing:0.05em;
+  }
+  .ticket-foot{
+    display:flex;gap:6px;padding:14px 18px;border-top:1px solid var(--border);
+  }
+  .ticket-foot span{
+    flex:1;height:3px;background:var(--border);
+  }
+  .ticket-foot span.on{background:var(--orange);}
+
+  /* ===== SECTION SHARED ===== */
+  section{padding:80px 0;border-bottom:1px solid var(--border);}
+  .section-tag{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;color:var(--orange);
+    letter-spacing:0.1em;text-transform:uppercase;
+    margin-bottom:12px;
+  }
+  .section-head{max-width:640px;margin-bottom:52px;}
+  .section-head h2{font-size:clamp(28px,4vw,42px);line-height:1.05;}
+
+  /* ===== PAIN POINTS ===== */
+  .log-list{border-top:1px solid var(--border);}
+  .log-item{
+    display:grid;
+    grid-template-columns:1fr auto;
+    gap:20px;
+    align-items:center;
+    padding:26px 0;
+    border-bottom:1px solid var(--border);
+  }
+  .log-desc h3{
+    font-family:'Inter',sans-serif;
+    text-transform:none;
+    font-weight:600;
+    font-size:18px;
+    letter-spacing:0;
+    margin-bottom:6px;
+    color:var(--paper);
+  }
+  .log-desc p{font-size:15px;color:var(--paper-dim);max-width:640px;}
+  .log-tag{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    color:var(--orange);
+    border:1px solid var(--orange-dim);
+    padding:5px 10px;
+    white-space:nowrap;
+  }
+  @media(max-width:640px){
+    .log-item{grid-template-columns:1fr;gap:8px;}
+    .log-tag{justify-self:start;}
+  }
+
+  /* ===== HOW IT WORKS ===== */
+  .steps{
+    display:grid;grid-template-columns:1fr;gap:0;
+    counter-reset:step;
+  }
+  @media(min-width:820px){.steps{grid-template-columns:repeat(3,1fr);}}
+  .step{
+    padding:28px 26px;
+    border:1px solid var(--border);
+    margin:-1px 0 0 -1px;
+    position:relative;
+  }
+  .step-num{
+    font-family:'Oswald',sans-serif;
+    font-size:44px;color:var(--concrete-light);
+    -webkit-text-stroke:1px var(--orange-dim);
+    color:transparent;
+    margin-bottom:14px;
+    display:block;
+  }
+  .step h3{font-size:17px;margin-bottom:10px;}
+  .step p{font-size:14px;color:var(--paper-dim);}
+
+  /* ===== FINAL CTA ===== */
+  .cta-final{
+    text-align:center;
+    padding:100px 0;
+  }
+  .cta-final h2{font-size:clamp(30px,5vw,50px);margin-bottom:18px;}
+  .cta-final p{color:var(--paper-dim);max-width:480px;margin:0 auto 40px;}
+  .cta-final .signup{margin:0 auto;}
+  .cta-final .signup-row{justify-content:center;}
+
+  footer{padding:36px 0;}
+  .footer-inner{
+    display:flex;flex-direction:column;gap:14px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;color:var(--paper-dim);
+  }
+  @media(min-width:640px){
+    .footer-inner{flex-direction:row;justify-content:space-between;align-items:center;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner wrap" style="max-width:1120px;margin:0 auto;">
+    <div class="logo"><span class="logo-mark"></span>CREWBOSS</div>
+    <div class="header-tag">THE AI CHIEF OF STAFF FOR THE TRADES</div>
+  </div>
+</header>
+
+<!-- 1. HERO -->
+<section class="hero" style="border-bottom:1px solid var(--border);">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Built for the trades</div>
+      <h1>Stop wrestling with paperwork.<br><span class="line2">Get back in the field.</span></h1>
+      <p class="hero-sub">CrewBoss is the AI Chief of Staff built for the trades. It answers your calls, sorts your emails, and schedules quotes while you're on the job—so you never miss a lead or waste a night on admin work.</p>
+
+      <form class="signup" id="signupForm">
+        <div class="signup-row">
+          <input type="email" id="emailInput" placeholder="you@yourcompany.com" required aria-label="Email address">
+          <button type="submit" class="btn">Put CrewBoss to Work</button>
+        </div>
+      </form>
+      <div class="signup-success" id="signupSuccess">✓ YOU'RE ON THE LIST — we'll be in touch soon.</div>
+    </div>
+
+    <div class="ticket" aria-hidden="true">
+      <div class="ticket-head">
+        <span>CALL LOG — LIVE</span>
+        <span class="ticket-dot"></span>
+      </div>
+      <div class="ticket-body" id="ticketBody">
+        <div class="ticket-entry active" data-i="0">
+          <span class="ticket-num">TICKET #0412</span>
+          <div class="ticket-title">Missed call, 2:14pm</div>
+          <p class="ticket-desc">Customer calling about a no-cool unit while you're mid-install across town.</p>
+          <span class="ticket-status">HANDLED BY CREWBOSS</span>
+        </div>
+        <div class="ticket-entry" data-i="1">
+          <span class="ticket-num">TICKET #0413</span>
+          <div class="ticket-title">After-hours email, 9:47pm</div>
+          <p class="ticket-desc">Tenant asking for a quote on a new install. CrewBoss replies, gets the details, books a walkthrough.</p>
+          <span class="ticket-status">HANDLED BY CREWBOSS</span>
+        </div>
+        <div class="ticket-entry" data-i="2">
+          <span class="ticket-num">TICKET #0414</span>
+          <div class="ticket-title">Double-booking, avoided</div>
+          <p class="ticket-desc">Two customers wanted 10am Thursday. CrewBoss offers the second one 1pm before it ever hits your calendar.</p>
+          <span class="ticket-status">HANDLED BY CREWBOSS</span>
+        </div>
+      </div>
+      <div class="ticket-foot">
+        <span class="on" data-dot="0"></span>
+        <span data-dot="1"></span>
+        <span data-dot="2"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. PAIN POINTS -->
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <h2>You didn't start a trade business to sit on your phone all day.</h2>
+    </div>
+    <div class="log-list">
+      <div class="log-item">
+        <div class="log-desc"><h3>The Missed Calls</h3><p>If you're up a ladder, you can't answer the phone. If you don't answer, they call the next guy on Google. CrewBoss handles it instantly.</p></div>
+        <span class="log-tag">LOST LEAD</span>
+      </div>
+      <div class="log-item">
+        <div class="log-desc"><h3>The Email Avalanche</h3><p>Quote requests, invoices, and junk mixed together. CrewBoss filters the noise and flags the jobs that actually make you money.</p></div>
+        <span class="log-tag">INBOX PILE-UP</span>
+      </div>
+      <div class="log-item">
+        <div class="log-desc"><h3>The Stolen Evenings</h3><p>No more spending 8 PM to 10 PM catching up on scheduling. Do the work, go home, relax.</p></div>
+        <span class="log-tag">AFTER HOURS</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. HOW IT WORKS -->
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-tag">How it works</div>
+      <h2>Dead simple. Three steps.</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <span class="step-num">01</span>
+        <h3>Route your line &amp; email</h3>
+        <p>Route your office line and email info to your secure CrewBoss agent.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">02</span>
+        <h3>CrewBoss handles it</h3>
+        <p>CrewBoss talks to clients, handles the basic sorting, and queues up your schedule.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">03</span>
+        <h3>You get the alerts</h3>
+        <p>You get text alerts for the things that actually matter, leaving you free to work.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. FINAL CTA -->
+<section class="cta-final" style="border-bottom:none;">
+  <div class="wrap">
+    <h2>Be the first to get CrewBoss<br>on your team.</h2>
+    <p>We are opening up early access to a select group of trade business owners. Drop your email below to lock in your spot.</p>
+    <form class="signup" id="signupForm2">
+      <div class="signup-row">
+        <input type="email" id="emailInput2" placeholder="you@yourcompany.com" required aria-label="Email address">
+        <button type="submit" class="btn">Join the Waitlist</button>
+      </div>
+    </form>
+    <div class="signup-success" id="signupSuccess2">✓ YOU'RE ON THE LIST — we'll be in touch soon.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>CREWBOSS</span>
+    <span>© 2026 — Built for the trades, by someone who works them.</span>
+  </div>
+</footer>
+
+<script>
+  // ---- Ticket rotator (signature element) ----
+  const entries = document.querySelectorAll('.ticket-entry');
+  const dots = document.querySelectorAll('[data-dot]');
+  let idx = 0;
+  function rotate(){
+    entries.forEach(e=>e.classList.remove('active'));
+    dots.forEach(d=>d.classList.remove('on'));
+    entries[idx].classList.add('active');
+    dots[idx].classList.add('on');
+    idx = (idx+1) % entries.length;
+  }
+  setInterval(rotate, 3600);
+
+  // ---- Signup forms ----
+  // Formspree AJAX submission (see https://help.formspree.io/hc/en-us/articles/360013470814)
+  const FORM_ENDPOINT = "https://formspree.io/f/mgojpzkz";
+
+  function wireForm(formId, inputId, successId){
+    const form = document.getElementById(formId);
+    const success = document.getElementById(successId);
+    const button = form.querySelector('button');
+    form.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const input = document.getElementById(inputId);
+      const email = input.value.trim();
+      if(!email) return;
+      if(button){ button.disabled = true; button.dataset.label = button.textContent; button.textContent = 'Sending…'; }
+      try{
+        const res = await fetch(FORM_ENDPOINT, {
+          method:'POST',
+          headers:{'Accept':'application/json','Content-Type':'application/json'},
+          body: JSON.stringify({email, source: formId})
+        });
+        if(!res.ok) throw new Error('Formspree responded ' + res.status);
+        form.classList.add('hide-form');
+        success.classList.add('show');
+      }catch(err){
+        // Real failure: don't fake success — re-enable and let the visitor retry.
+        if(button){ button.disabled = false; button.textContent = button.dataset.label; }
+        alert('Something went wrong saving your email — please try again.');
+      }
+    });
+  }
+  wireForm('signupForm','emailInput','signupSuccess');
+  wireForm('signupForm2','emailInput2','signupSuccess2');
+</script>
+
+</body>
+</html>
